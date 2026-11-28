@@ -1,3 +1,4 @@
+import 'package:bookia/core/networking/dio_factory.dart';
 import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_text_styles.dart';
 import 'package:bookia/core/utils/app_validator.dart';
@@ -41,8 +42,9 @@ class _LoginFormState extends State<LoginForm> {
             ),
           );
         } else if (state is LoginSuccessState) {
+          DioFactory.init();
           Navigator.pop(context);
-          Navigator.pushReplacementNamed(context, AppRoutes.homeScreen);
+          Navigator.pushReplacementNamed(context, AppRoutes.bottonNavBarScreen);
         } else if (state is LoginErrorState) {
           Navigator.pop(context);
           showDialog(

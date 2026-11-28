@@ -3,6 +3,7 @@ import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
 import 'package:bookia/features/favorite/presentation/ui/favorite_screen.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
 import 'package:bookia/features/home/presentation/ui/home_screen.dart';
+import 'package:bookia/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:bookia/features/profile/presentation/ui/profile_screen.dart';
 import 'package:bookia/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,10 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
     ),
     FavoriteScreen(),
     CartScreen(),
-    ProfileScreen(),
+    BlocProvider(
+      create: (context) => ProfileCubit()..getProfileData(),
+      child: ProfileScreen(),
+    ),
   ];
   @override
   Widget build(BuildContext context) {

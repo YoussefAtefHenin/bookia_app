@@ -45,7 +45,7 @@ class _RegisterFormState extends State<RegisterForm> {
           );
         } else if (state is RegisterSuccessState) {
           Navigator.pop(context);
-          Navigator.pushReplacementNamed(context, AppRoutes.homeScreen);
+          Navigator.pushReplacementNamed(context, AppRoutes.bottonNavBarScreen);
         } else if (state is RegisterErrorState) {
           Navigator.pop(context);
           showDialog(

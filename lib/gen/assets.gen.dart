@@ -29,6 +29,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/Vector.png
   AssetGenImage get vector => const AssetGenImage('assets/icons/Vector.png');
 
+  /// File path: assets/icons/logout_icon.svg
+  String get logoutIcon => 'assets/icons/logout_icon.svg';
+
   /// File path: assets/icons/search_icon.svg
   String get searchIcon => 'assets/icons/search_icon.svg';
 
@@ -42,6 +45,7 @@ class $AssetsIconsGen {
     home,
     profile,
     vector,
+    logoutIcon,
     searchIcon,
     searchIcon2,
   ];

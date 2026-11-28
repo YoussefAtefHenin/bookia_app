@@ -29,4 +29,9 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     color: AppColors.bookColor,
   );
+  static TextStyle screensAppBar = TextStyle(
+    fontSize: 24.sp,
+    fontWeight: FontWeight.w400,
+    color: AppColors.darkColor,
+  );
 }
