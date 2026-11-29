@@ -1,6 +1,8 @@
 import 'package:bookia/core/theme/app_colors.dart';
+import 'package:bookia/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ArrowBack extends StatelessWidget {
   const ArrowBack({super.key});
@@ -20,13 +22,7 @@ class ArrowBack extends StatelessWidget {
           color: AppColors.whiteColor,
           border: Border.all(color: AppColors.borderSideColor),
         ),
-        child: Center(
-          child: Image.asset(
-            "assets/icons/Vector.png",
-            // width: 8.5.w,
-            // height: 14.86.h,
-          ),
-        ),
+        child: Center(child: SvgPicture.asset(Assets.icons.arrowBack)),
       ),
     );
   }

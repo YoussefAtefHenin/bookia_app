@@ -14,6 +14,12 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/Arrow_Back.svg
+  String get arrowBack => 'assets/icons/Arrow_Back.svg';
+
+  /// File path: assets/icons/Arrow_Forward.svg
+  String get arrowForward => 'assets/icons/Arrow_Forward.svg';
+
   /// File path: assets/icons/Bookmark.svg
   String get bookmark => 'assets/icons/Bookmark.svg';
 
@@ -40,6 +46,8 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
+    arrowBack,
+    arrowForward,
     bookmark,
     category,
     home,
