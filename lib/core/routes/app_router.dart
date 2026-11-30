@@ -36,7 +36,10 @@ class AppRouter {
       case AppRoutes.welcomeScreen:
         return MaterialPageRoute(builder: (_) => WelcomeScreen());
       case AppRoutes.bottonNavBarScreen:
-        return MaterialPageRoute(builder: (_) => BottomNavBarScreen());
+        final int? initialIndex = setting.arguments as int?;
+        return MaterialPageRoute(
+          builder: (_) => BottomNavBarScreen(initialIndex: initialIndex ?? 0),
+        );
       case AppRoutes.homeScreen:
         return MaterialPageRoute(
           builder: (_) {

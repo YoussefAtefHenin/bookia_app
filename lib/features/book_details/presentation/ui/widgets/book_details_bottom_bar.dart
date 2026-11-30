@@ -5,11 +5,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BookDetailsBottomBar extends StatefulWidget {
   final Data? details;
+  final bool isLoading;
   final void Function(int quantity)? onAddToCart;
 
   const BookDetailsBottomBar({
     super.key,
     this.details,
+    this.isLoading = false,
     this.onAddToCart,
   });
 
@@ -106,7 +108,8 @@ class _BookDetailsBottomBarState extends State<BookDetailsBottomBar> {
                       ),
                       _buildQuantityButton(
                         icon: Icons.add,
-                        enabled: (quantity < stock || stock == 0) && !isOutOfStock,
+                        enabled:
+                            (quantity < stock || stock == 0) && !isOutOfStock,
                         onTap: () {
                           if (stock == 0 || quantity < stock) {
                             setState(() => quantity++);
@@ -177,13 +180,15 @@ class _BookDetailsBottomBarState extends State<BookDetailsBottomBar> {
                   child: SizedBox(
                     height: 50.h,
                     child: ElevatedButton(
-                      onPressed: isOutOfStock
+                      onPressed: isOutOfStock || widget.isLoading
                           ? null
                           : () {
                               if (widget.onAddToCart != null) {
                                 widget.onAddToCart!(quantity);
                               } else {
-                                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).hideCurrentSnackBar();
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Row(
@@ -215,6 +220,9 @@ class _BookDetailsBottomBarState extends State<BookDetailsBottomBar> {
                         backgroundColor: isOutOfStock
                             ? Colors.grey.shade400
                             : AppColors.bookColor,
+                        disabledBackgroundColor: isOutOfStock
+                            ? Colors.grey.shade400
+                            : AppColors.bookColor.withValues(alpha: 0.7),
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -222,29 +230,38 @@ class _BookDetailsBottomBarState extends State<BookDetailsBottomBar> {
                         ),
                         padding: EdgeInsets.symmetric(horizontal: 14.w),
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.shopping_bag_outlined,
-                            size: 19.sp,
-                            color: Colors.white,
-                          ),
-                          8.horizontalSpace,
-                          Flexible(
-                            child: Text(
-                              isOutOfStock ? "Out of Stock" : "Add To Cart",
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 15.sp,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.2,
+                      child: widget.isLoading
+                          ? SizedBox(
+                              height: 20.r,
+                              width: 20.r,
+                              child: const CircularProgressIndicator(
+                                strokeWidth: 2.2,
+                                color: Colors.white,
                               ),
+                            )
+                          : Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.shopping_bag_outlined,
+                                  size: 19.sp,
+                                  color: Colors.white,
+                                ),
+                                8.horizontalSpace,
+                                Flexible(
+                                  child: Text(
+                                    isOutOfStock ? "Out of Stock" : "Add To Cart",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 15.sp,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.2,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
                     ),
                   ),
                 ),

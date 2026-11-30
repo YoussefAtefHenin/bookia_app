@@ -31,3 +31,9 @@ final class SlidersSuccess extends HomeState {
   final List<Sliders>? slider;
   SlidersSuccess(this.slider);
 }
+
+final class AddToCartLoading extends HomeState {}
+
+final class AddToCartError extends HomeState {}
+
+final class AddToCartSuccess extends HomeState {}

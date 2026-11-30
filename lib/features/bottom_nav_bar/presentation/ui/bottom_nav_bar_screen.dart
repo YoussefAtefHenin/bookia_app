@@ -1,4 +1,5 @@
 import 'package:bookia/core/theme/app_colors.dart';
+import 'package:bookia/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:bookia/features/cart/presentation/ui/cart_screen.dart';
 import 'package:bookia/features/favorite/presentation/ui/favorite_screen.dart';
 import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
@@ -12,14 +13,22 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class BottomNavBarScreen extends StatefulWidget {
-  const BottomNavBarScreen({super.key});
+  final int initialIndex;
+
+  const BottomNavBarScreen({super.key, this.initialIndex = 0});
 
   @override
   State<BottomNavBarScreen> createState() => _BottomNavBarScreenState();
 }
 
 class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
-  int currentIndex = 0;
+  late int currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    currentIndex = widget.initialIndex;
+  }
   List<Widget> screens = [
     BlocProvider(
       create: (context) => HomeCubit()
@@ -28,7 +37,10 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
       child: HomeScreen(),
     ),
     FavoriteScreen(),
-    CartScreen(),
+    BlocProvider(
+      create: (context) => CartCubit()..getCartData(),
+      child: CartScreen(),
+    ),
     BlocProvider(
       create: (context) => ProfileCubit()..getProfileData(),
       child: ProfileScreen(),

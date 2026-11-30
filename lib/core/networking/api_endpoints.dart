@@ -7,4 +7,8 @@ class ApiEndpoints {
   static const String bookDetails = "products/";
   static const String sliders = "sliders";
   static const String profile = "profile";
+  static const String addToCart = "add-to-cart";
+  static const String cart = "cart";
+  static const String updateCart = "update-cart";
+  static const String removeFromCart = "remove-from-cart";
 }

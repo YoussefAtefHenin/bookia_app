@@ -14,3 +14,17 @@ final class GetBookDetailsSuccess extends BookDetailsState {
 
   GetBookDetailsSuccess(this.details);
 }
+
+final class AddBookToCartLoading extends BookDetailsState {}
+
+final class AddBookToCartSuccess extends BookDetailsState {
+  final String message;
+
+  AddBookToCartSuccess(this.message);
+}
+
+final class AddBookToCartError extends BookDetailsState {
+  final String message;
+
+  AddBookToCartError(this.message);
+}

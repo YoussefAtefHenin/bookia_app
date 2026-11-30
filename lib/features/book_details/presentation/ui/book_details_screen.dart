@@ -1,3 +1,4 @@
+import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/features/book_details/presentation/cubit/book_details_cubit.dart';
 import 'package:bookia/features/book_details/presentation/ui/widgets/book_details_bottom_bar.dart';
@@ -21,7 +22,65 @@ class BookDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
-      body: BlocBuilder<BookDetailsCubit, BookDetailsState>(
+      body: BlocConsumer<BookDetailsCubit, BookDetailsState>(
+        listenWhen: (_, current) =>
+            current is AddBookToCartSuccess || current is AddBookToCartError,
+        listener: (context, state) {
+          final bool isSuccess = state is AddBookToCartSuccess;
+          final String message = state is AddBookToCartSuccess
+              ? state.message
+              : (state as AddBookToCartError).message;
+
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Row(
+                children: [
+                  Icon(
+                    isSuccess
+                        ? Icons.check_circle_rounded
+                        : Icons.error_outline_rounded,
+                    color: Colors.white,
+                  ),
+                  10.horizontalSpace,
+                  Expanded(
+                    child: Text(
+                      message,
+                      style: TextStyle(fontSize: 13.sp),
+                    ),
+                  ),
+                ],
+              ),
+              action: isSuccess
+                  ? SnackBarAction(
+                      label: "View Cart",
+                      textColor: AppColors.primaryColor,
+                      onPressed: () {
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          AppRoutes.bottonNavBarScreen,
+                          (route) => false,
+                          arguments: 2,
+                        );
+                      },
+                    )
+                  : null,
+              backgroundColor: isSuccess
+                  ? AppColors.darkColor
+                  : const Color(0xFFD32F2F),
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 3),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+            ),
+          );
+        },
+        buildWhen: (_, current) =>
+            current is BookDetailsInitial ||
+            current is GetBookDetailsLoading ||
+            current is GetBookDetailsSuccess ||
+            current is GetBookDetailsError,
         builder: (context, state) {
           if (state is GetBookDetailsLoading || state is BookDetailsInitial) {
             return const BookDetailsSkeleton();
@@ -76,8 +135,8 @@ class BookDetailsScreen extends StatelessWidget {
                                   vertical: 4.h,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primaryColor.withOpacity(
-                                    0.12,
+                                  color: AppColors.primaryColor.withValues(
+                                    alpha: 0.12,
                                   ),
                                   borderRadius: BorderRadius.circular(20.r),
                                 ),
@@ -111,7 +170,26 @@ class BookDetailsScreen extends StatelessWidget {
                   ),
 
                   // Fixed Bottom Bar with Quantity Selector and Add to Cart
-                  BookDetailsBottomBar(details: details),
+                  BlocBuilder<BookDetailsCubit, BookDetailsState>(
+                    buildWhen: (_, current) =>
+                        current is AddBookToCartLoading ||
+                        current is AddBookToCartSuccess ||
+                        current is AddBookToCartError,
+                    builder: (context, cartState) {
+                      return BookDetailsBottomBar(
+                        details: details,
+                        isLoading: cartState is AddBookToCartLoading,
+                        onAddToCart: (quantity) {
+                          final int? targetId = details?.id ?? bookId;
+                          if (targetId == null || targetId <= 0) return;
+                          context.read<BookDetailsCubit>().addToCart(
+                                productId: targetId,
+                                quantity: quantity,
+                              );
+                        },
+                      );
+                    },
+                  ),
                 ],
               ),
             );

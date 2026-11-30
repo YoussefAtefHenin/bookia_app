@@ -39,4 +39,14 @@ class HomeCubit extends Cubit<HomeState> {
       emit(SlidersError());
     }
   }
+
+  addToCart(int productId) async {
+    emit(AddToCartLoading());
+    final response = await HomeRepo.addToCart(productId);
+    if (response) {
+      emit(AddToCartSuccess());
+    } else {
+      emit(AddToCartError());
+    }
+  }
 }

@@ -2,8 +2,12 @@ import 'package:bookia/core/routes/app_routes.dart';
 import 'package:bookia/core/theme/app_colors.dart';
 import 'package:bookia/core/theme/app_text_styles.dart';
 import 'package:bookia/features/home/data/model/books_model.dart';
+import 'package:bookia/features/home/presentation/cubit/home_cubit.dart';
+import 'package:bookia/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class BookItem extends StatelessWidget {
   final Products? product;
@@ -59,20 +63,23 @@ class BookItem extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Container(
-                    width: 72.23.w,
-                    height: 27.9.h,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: AppColors.bookColor,
-                      borderRadius: BorderRadius.circular(4.r),
-                    ),
-                    child: Text(
-                      "Buy",
-                      style: AppTextStyles.bookTitleStyle.copyWith(
-                        color: AppColors.whiteColor,
-                        fontSize: 14.sp,
+                  InkWell(
+                    onTap: () {
+                      context.read<HomeCubit>().addToCart(product?.id ?? 0);
+                    },
+                    child: Container(
+                      width: 28.w,
+                      height: 28.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryColor,
+                        borderRadius: BorderRadius.circular(8.r),
                       ),
+                      child: Icon(
+                        Icons.add,
+                        color: AppColors.whiteColor,
+                        weight: 11.2.r,
+                      ),
+                      // SvgPicture.asset(Assets.icons.addIcon),
                     ),
                   ),
                 ],

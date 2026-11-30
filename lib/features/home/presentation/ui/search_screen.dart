@@ -32,7 +32,30 @@ class SearchScreen extends StatelessWidget {
                 },
               ),
               33.verticalSpace,
+              BlocListener<HomeCubit, HomeState>(
+                listener: (context, state) {
+                  if (state is AddToCartLoading) {
+                    showRawDialog(
+                      context: context,
+                      builder: (context) =>
+                          Center(child: CircularProgressIndicator()),
+                    );
+                  } else if (state is AddToCartSuccess) {
+                    Navigator.pop(context);
+                    showDialog(
+                      context: context,
+                      builder: (context) =>
+                          AlertDialog(title: Text("Product Added Successfuly")),
+                    );
+                  }
+                },
+                child: SizedBox.shrink(),
+              ),
               BlocBuilder<HomeCubit, HomeState>(
+                buildWhen: (previous, current) =>
+                    current is SearchError ||
+                    current is SearchLoading ||
+                    current is SearchSuccess,
                 builder: (context, state) {
                   if (state is SearchLoading) {
                     return Expanded(
